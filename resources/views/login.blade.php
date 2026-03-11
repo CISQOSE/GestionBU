@@ -16,5 +16,7 @@
         <input type="password" id="password" name="password" required>
         <br>
         <button type="submit">Login</button>
+        <button><a href="/register">S'inscrire</a></button>
+    </form>
 </body>
 </html>

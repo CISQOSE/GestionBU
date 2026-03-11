@@ -18,7 +18,11 @@
         <label for="password">Password:</label>
         <input type="password" id="password" name="password" required>
         <br>
+        <label for="password_confirmation">Confirm Password:</label>
+        <input type="password" id="password_confirmation" name="password_confirmation" required>
+        <br>
         <button type="submit">Register</button>
+        <button><a href="/login">Se connecter</a></button>
     </form>
 </body>
 </html>

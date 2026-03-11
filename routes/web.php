@@ -12,12 +12,27 @@ use App\Http\Controllers\EmpruntController;
 use Illuminate\Http\Request;
 
 Route::get('/', function () {
-    return view('register');
+    return view('index');
 });
+
+route::get('/login', function () {
+    return view('login');
+})->name('login');
+
+Route::post('/login', [AuthController::class, 'login'])->name('login');
+
+Route::get('/register', function () {
+    return view('register');
+})->name('register');
+Route::post('/register', [AuthController::class, 'register'])->name('register');
+
+Route::get('/home', function () {
+    return view('home');
+})->name('home');
+Route::post('/home', [AuthController::class, 'home'])->name('home');
 
 
 Route::resources([
-    'login' => AuthController::class,
     'auteurs'=> AuteurController::class,
     'auteur' => AuteurController::class,
     'etudiants' => EtudiantController::class,
