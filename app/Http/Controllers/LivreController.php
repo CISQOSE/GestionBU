@@ -4,20 +4,24 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Livre;
+use App\Models\Auteur;
 
 class LivreController extends Controller
 {
-    public function index() 
+    public function index()
     {
-        $livres = Livre::all();
+        $livres = Livre::with('auteur')->get();
+        $auteurs = Auteur::all();
+
         return view('livres', [
-            'livres' => $livres
+            'livres' => $livres,
+            'auteurs' => $auteurs
         ]);
     }
 
     public function store(Request $request)
     {
-        $livre = Livre::create($request->all());
+        Livre::create($request->all());
 
         return redirect('/livres');
     }
