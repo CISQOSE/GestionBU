@@ -21,7 +21,7 @@
             </h1>
 
             <a
-                href="/?msg=Vous avez été déconnecté avec succès."
+                href="/logout"
                 class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600"
             >
                 Se déconnecter
@@ -35,7 +35,9 @@
     <div class="max-w-6xl mx-auto mt-10 px-6">
 
         <h2 class="text-3xl font-bold text-gray-800 mb-2">
-            Bienvenue {{ auth()->user()->name }}
+            @if(auth()->check())
+                Bienvenue {{ auth()->user()->name }}
+            @endif        
         </h2>
 
         <p class="text-gray-600 mb-8">

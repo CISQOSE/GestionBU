@@ -9,11 +9,12 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
+    // Login method
     public function login(Request $request)
     {
         $credentials = $request->only('email', 'password');
-
-        if (Auth::attempt($credentials)) {
+        
+        if (Auth::attempt($credentials)) { 
             $user = Auth::user();
             $tocken = $user->createToken('auth_token')->plainTextToken;
 
@@ -27,6 +28,7 @@ class AuthController extends Controller
         }
     }
 
+    // Registration method
     public function register(Request $request)
     {
         $request->validate([
@@ -42,5 +44,14 @@ class AuthController extends Controller
         ]);
 
         return redirect()->route('login')->with('success', 'Inscription réussie. Veuillez vous connecter.');
+    }
+
+    //
+    public function logout(Request $request)
+    {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        return redirect()->route('login')->with('success', 'Déconnexion réussie.');
     }
 }
