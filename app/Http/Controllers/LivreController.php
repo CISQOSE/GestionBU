@@ -13,7 +13,7 @@ class LivreController extends Controller
         $livres = Livre::with('auteur')->get();
         $auteurs = Auteur::all();
 
-        return view('livres', [
+        return view('livreCRUD/livres', [
             'livres' => $livres,
             'auteurs' => $auteurs
         ]);
@@ -23,6 +23,6 @@ class LivreController extends Controller
     {
         Livre::create($request->all());
 
-        return redirect('/livres');
+        return redirect('livreCRUD/livres');
     }
 }

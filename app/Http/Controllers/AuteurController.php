@@ -10,7 +10,7 @@ class AuteurController extends Controller
     public function index() 
     {
         $auteurs = Auteur::all();
-        return view('auteurs', [
+        return view('auteurCRUD/auteurs', [
             'auteurs' => $auteurs
         ]);
     }
@@ -19,6 +19,6 @@ class AuteurController extends Controller
         {
             $auteur = Auteur::create($request->all());
     
-            return redirect('/auteurs');
+            return redirect('auteurCRUD/auteurs');
         }
 }

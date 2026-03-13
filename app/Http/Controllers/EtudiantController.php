@@ -10,7 +10,7 @@ class EtudiantController extends Controller
     public function index() 
     {
         $etudiants = Etudiant::all();
-        return view('etudiants', [
+        return view('etudiantCRUD/etudiants', [
             'etudiants' => $etudiants
         ]);
     }
@@ -19,6 +19,6 @@ class EtudiantController extends Controller
         {
             $etudiant = Etudiant::create($request->all());
     
-            return redirect('/etudiants');
+            return redirect('etudiantCRUD/etudiants');
         }
 }

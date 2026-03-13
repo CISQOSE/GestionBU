@@ -16,4 +16,10 @@ class Etudiant extends Model
     {
         return $this->hasMany(Emprunt::class);
     }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
 }

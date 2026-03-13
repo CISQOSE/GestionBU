@@ -15,7 +15,7 @@ class EmpruntController extends Controller
         $livres = Livre::all();
         $etudiants = Etudiant::all();
 
-        return view('emprunts', [
+        return view('empruntCRUD/emprunts', [
             'emprunts' => $emprunts,
             'livres' => $livres,
             'etudiants' => $etudiants
@@ -26,6 +26,6 @@ class EmpruntController extends Controller
     {
         Emprunt::create($request->all());
 
-        return redirect('/emprunts');
+        return redirect('empruntCRUD/emprunts');
     }
 }
